@@ -1,3 +1,18 @@
+Julia
+
+ 0.png : Re(z)^2 + Im(z)^2) < breakout_radius
+ 1.png : ||Re(z)| - |Im(z)|| < breakout_radius
+ 2.png : |Re(z)^2| - |Im(z)^2| < breakout_radius
+ 3.png : Re(z)^2 * Im(z)^2 < breakout_radius
+ 4.png : ||Re(z)| + |Im(z)|| < breakout_radius
+ 5.png : sin(Re(z)) + cos(Im(z)) < breakout_radius
+ 6.png : sin(Re(z)) * cos(Im(z)) < breakout_radius
+ 7.png : sinh(Re(z)) + cosh(Im(z)) < breakout_radius
+ 8.png : sinh(Re(z)) * cosh(Im(z)) < breakout_radius
+
+
+Mandelbrot
+
  0.png : Re(z)^2 + Im(z)^2 < breakout_radius
  1.png : ||Re(z)^2| - |Im(z)^2|| < breakout_radius
  2.png : |Re(z)^2 - Im(z)^2| < breakout_radius
@@ -9,3 +24,6 @@
  8.png : Im(z)^2 * cosh(Re(z)^2) < breakout_radius
  9.png : cosh(Im(z)^2) * sinh(Re(z)^2) < breakout_radius
 10.png : cosh(Re(z)) * sinh(Im(z)) < breakout_radius
+11.png : |Re(z)^2| < breakout_radius OR |Im(z)^2| < breakout_radius
+12.png : |Re(z)^2| < breakout_radius AND |Im(z)^2| < breakout_radius
+13.png : max(|Re(z)|, |Im(z)|) < breakout_radius
