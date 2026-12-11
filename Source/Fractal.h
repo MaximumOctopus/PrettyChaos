@@ -326,6 +326,14 @@ inline bool JuliaTest(long double p, long double q)
 		return p * p * q * q < bailout_radius;
 	case 4:
 		return abs(abs(p) + abs(q)) < bailout_radius;
+	case 5:
+		return sin(p) + cos(q) < bailout_radius;
+	case 6:
+		return sin(p) * cos(q) < bailout_radius;
+	case 7:
+		return sinh(p) + cosh(q) < bailout_radius;
+	case 8:
+		return sinh(p) * cosh(q) < bailout_radius;
 	}
 
 	return true;
@@ -346,6 +354,24 @@ inline bool MandelbrotTest(long double x1, long double y1, long double x2, long 
 		return x2 * y2 < bailout_radius;
 	case 4:
 		return abs(abs(x1) + abs(y1)) < bailout_radius;
+	case 5:
+		return x1 * y1 < bailout_radius;
+	case 6:
+		return y1 * sin(x1) < bailout_radius;
+	case 7:
+		return x1 * sin(y1) < bailout_radius;
+	case 8:
+		return y2 * cosh(x2) < bailout_radius;
+	case 9:
+		return cosh(y2) * sinh(x2) < bailout_radius;
+	case 10:
+		return cosh(y1) * sinh(x1) < bailout_radius;
+	case 11:
+		return abs(x2) < bailout_radius || abs(y2) < bailout_radius;
+	case 12:
+		return abs(x2) < bailout_radius && abs(y2) < bailout_radius;
+	case 13:
+		return std::max(abs(x1), abs(y2)) < bailout_radius;
 	}
 
 	return true;

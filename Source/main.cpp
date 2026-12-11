@@ -28,9 +28,11 @@
 #include "Constants.h"
 #include "Mandelbrot.h"
 #include "MartinClassic.h"
+#include "Settings.h"
 #include "Utility.h"
 
 extern PaletteHandler *GPaletteHandler;
+extern Settings *GSettings;
 
 #pragma package(smart_init)
 #pragma resource "*.dfm"
@@ -51,6 +53,8 @@ __fastcall TfrmMain::TfrmMain(TComponent* Owner)
 	PaletteBitmap->PixelFormat = pf24bit;
 	PaletteBitmap->Width = 125;
 	PaletteBitmap->Height = 1;
+
+	GSettings = new Settings(ExtractFilePath(Application->ExeName).c_str());
 
 	QPFine = 0.01;
 
@@ -98,6 +102,8 @@ __fastcall TfrmMain::TfrmMain(TComponent* Owner)
 
 void __fastcall TfrmMain::FormClose(TObject *Sender, TCloseAction &Action)
 {
+	delete GSettings;
+
 	imagedescription->Save();
 }
 
@@ -661,9 +667,14 @@ void __fastcall TfrmMain::sbRenderClick(TObject *Sender)
 			SaveFractal(file_name);
 		}
 
-		std::wstring c = L"Rendered in " + GFractalHandler->Fractals[fractal]->RenderTime + L" seconds";
+		std::wstring c = L"Rendered in " + GFractalHandler->Fractals[fractal]->RenderTime + L" seconds.";
 
 		history->AddProject(GFractalHandler->Fractals[fractal]->GetAsProject(fractal));
+
+		if (GSettings->AddImageToHistory)
+		{
+            // to do
+		}
 
 		UpdateLastHistoryItem();
 
@@ -762,6 +773,24 @@ void __fastcall TfrmMain::eAnimationClick(TObject *Sender)
 			{
 				e += AnimationConfiguration.DeltaE;
 				eVarE->Text = e;
+			}
+		}
+
+		if (AnimationConfiguration.ScrollPalette)
+		{
+			if (AnimationConfiguration.ScrollDirection)
+			{
+				for (int t = 0; t < AnimationConfiguration.ScrollCount; t++)
+				{
+					GPaletteHandler->ShiftPaletteLeft(0);
+				}
+			}
+			else
+			{
+				for (int t = 0; t < AnimationConfiguration.ScrollCount; t++)
+				{
+					GPaletteHandler->ShiftPaletteRight(0);
+				}
 			}
 		}
 
@@ -1438,7 +1467,7 @@ void __fastcall TfrmMain::eCoeffNExit(TObject *Sender)
 {
 	double n = eCoeffN->Text.ToDouble();
 	int i = eIterations->Text.ToIntDef(-1);
-	int rb = eBailoutRadius->Text.ToIntDef(-1);
+	double rb = eBailoutRadius->Text.ToDouble();
 
 	if (n <= 0)
 	{
@@ -1454,7 +1483,7 @@ void __fastcall TfrmMain::eCoeffNExit(TObject *Sender)
 		i = GFractalHandler->Fractals[cbFractalSelector->ItemIndex]->max_iterations;
 	}
 
-	if (rb < 1)
+	if (rb < 0)
 	{
 		eBailoutRadius->Text = FloatToStr(GFractalHandler->Fractals[cbFractalSelector->ItemIndex]->bailout_radius);
 

@@ -506,9 +506,9 @@ object frmMain: TfrmMain
               Caption = 'Bailout (r)'
             end
             object cbRenderMode: TComboBox
-              Left = 16
+              Left = 10
               Top = 24
-              Width = 187
+              Width = 194
               Height = 21
               Style = csDropDownList
               TabOrder = 0
@@ -543,15 +543,14 @@ object frmMain: TfrmMain
               Height = 21
               Hint = 'maps linear palette to exponential palette (default is 1)'
               Alignment = taRightJustify
-              NumbersOnly = True
               TabOrder = 3
               Text = '256'
               OnExit = eCoeffNExit
             end
             object cbBoundaryTest: TComboBox
-              Left = 16
+              Left = 10
               Top = 51
-              Width = 187
+              Width = 194
               Height = 21
               Style = csDropDownList
               TabOrder = 4

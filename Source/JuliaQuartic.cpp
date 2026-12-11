@@ -21,12 +21,12 @@
 JuliaQuartic::JuliaQuartic() : Fractal()
 {
 	AcceptsMorph = true;
+	HasTests = true;
+	MultiThread = true;
 
 	Defaults.Set(1, 1000, 4, -0.79, 0.15, 0, 1000, 0);
 
 	QPM = QuickParameterMode::kABPlusFine;
-
-	MultiThread = true;
 
 	Name = L"Julia Set (Quartic)";
 
@@ -38,6 +38,16 @@ JuliaQuartic::JuliaQuartic() : Fractal()
 	Parameters.push_back(RenderModeParameters(L"Four-tone", L"real", L"imaginary", L"", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"Five-tone", L"real", L"imaginary", L"", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"XOR", L"real", L"imaginary", L"", L"Coeff", L""));
+
+	Tests.push_back(L"Re(z)^2 + Im(z)^2) < n");
+	Tests.push_back(L"||Re(z)| - |Im(z)|| < n");
+	Tests.push_back(L"|Re(z)^2| - |Im(z)^2| < n");
+	Tests.push_back(L"Re(z)^2 * Im(z)^2 < n");
+	Tests.push_back(L"||Re(z)| + |Im(z)|| < n");
+	Tests.push_back(L"sin(Re(z)) + cos(Im(z))");
+	Tests.push_back(L"sin(Re(z)) * cos(Im(z))");
+	Tests.push_back(L"sinh(Re(z)) + cosh(Im(z))");
+	Tests.push_back(L"sinh(Re(z)) * cosh(Im(z))");
 
 	MorphNameA = L"real";
 	MorphNameB = L"imaginary";
@@ -121,7 +131,7 @@ void JuliaQuartic::RenderSS(int hstart, int hend)
 
 				int it = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					long double atan2pq = 4 * std::atan2(q, p);
 					long double pow2 = (p * p + q * q) * (p * p + q * q);
@@ -188,7 +198,7 @@ void JuliaQuartic::RenderSSMorph(int hstart, int hend)
 
 				int it = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					long double atan2pq = 4 * std::atan2(q, p);
 					long double pow2 = (p * p + q * q) * (p * p + q * q);
@@ -223,7 +233,7 @@ void JuliaQuartic::Render(int hstart, int hend)
 
 			long double w = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				long double atan2pq = 4 * std::atan2(q, p);
 				long double pow2 = (p * p + q * q) * (p * p + q * q);
@@ -285,7 +295,7 @@ void JuliaQuartic::RenderMorph(int hstart, int hend)
 
 			long double w = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				long double atan2pq = 4 * std::atan2(q, p);
 				long double pow2 = (p * p + q * q) * (p * p + q * q);

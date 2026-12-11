@@ -53,7 +53,16 @@ MandelbrotCubic::MandelbrotCubic() : Fractal()
 	Tests.push_back(L"||Re(z)^2| - |Im(z)^2|| < n");
 	Tests.push_back(L"|Re(z)^2 - Im(z)^2| < n");
 	Tests.push_back(L"Re(z)^2 * Im(z)^2 < n");
-	Tests.push_back(L"|Re(z)^2| + |Im(z)^2| < n");
+	Tests.push_back(L"|Re(z)| + |Im(z)| < n");
+	Tests.push_back(L"|Re(z)| * |Im(z)| < n");
+	Tests.push_back(L"Im(z) * sin(Re(z)) < n");
+	Tests.push_back(L"Re(z) * sin(Im(z)) < n");
+	Tests.push_back(L"Im(z)^2 * cosh(Re(z)^2) < n");
+	Tests.push_back(L"cosh(Im(z)^2) * sinh(Re(z)^2) < n");
+	Tests.push_back(L"cosh(Re(z)) * sinh(Im(z)) < n");
+	Tests.push_back(L"|Re(z)^2| < n OR |Im(z)^2| < n");
+	Tests.push_back(L"|Re(z)^2| < n AND |Im(z)^2| < n");
+    Tests.push_back(L"max(|Re(z)|, |Im(z)|) < n");
 
 	MorphNameA = L"orbit x";
 	MorphNameB = L"orbit y";

@@ -19,7 +19,7 @@
 Julia::Julia() : Fractal()
 {
 	AcceptsMorph = true;
-
+	HasTests = true;
 	MultiThread = true;
 
 	Defaults.Set(1, 1000, 4,  -0.5125, 0.5213, 0, 1000, 0);
@@ -37,6 +37,16 @@ Julia::Julia() : Fractal()
 	Parameters.push_back(RenderModeParameters(L"Five-tone", L"real", L"imaginary", L"", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"XOR", L"real", L"imaginary", L"", L"Coeff", L""));
 	Parameters.push_back(RenderModeParameters(L"Continuous", L"real", L"imaginary", L"", L"", L""));
+
+	Tests.push_back(L"Re(z)^2 + Im(z)^2) < n");
+	Tests.push_back(L"||Re(z)| - |Im(z)|| < n");
+	Tests.push_back(L"|Re(z)^2| - |Im(z)^2| < n");
+	Tests.push_back(L"Re(z)^2 * Im(z)^2 < n");
+	Tests.push_back(L"||Re(z)| + |Im(z)|| < n");
+	Tests.push_back(L"sin(Re(z)) + cos(Im(z))");
+	Tests.push_back(L"sin(Re(z)) * cos(Im(z))");
+	Tests.push_back(L"sinh(Re(z)) + cosh(Im(z))");
+	Tests.push_back(L"sinh(Re(z)) * cosh(Im(z))");
 
 	MorphNameA = L"real";
 	MorphNameB = L"imaginary";
@@ -120,7 +130,7 @@ void Julia::Render(int hstart, int hend)
 
 			long double w = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				w = p * p - q * q + Var.a;
 				q = 2 * p * q + Var.b;
@@ -180,7 +190,7 @@ void Julia::RenderMorph(int hstart, int hend)
 
 			long double w = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				w = p * p - q * q + vara;
 				q = 2 * p * q + varb;
@@ -215,7 +225,7 @@ void Julia::RenderSS(int hstart, int hend)
 
 				long double w = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					w = p * p - q * q + Var.a;
 					q = 2 * p * q + Var.b;
@@ -283,7 +293,7 @@ void Julia::RenderSSMorph(int hstart, int hend)
 
 				long double w = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					w = p * p - q * q + vara;
 					q = 2 * p * q + varb;

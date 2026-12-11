@@ -19,7 +19,7 @@
 JuliaCos::JuliaCos() : Fractal()
 {
 	AcceptsMorph = true;
-
+	HasTests = true;
 	MultiThread = true;
 
 	Defaults.Set(1, 1000, 4, -1.6, 0.7061, 0, 1000, 0);
@@ -36,6 +36,16 @@ JuliaCos::JuliaCos() : Fractal()
 	Parameters.push_back(RenderModeParameters(L"Four-tone", L"real", L"imaginary", L"", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"Five-tone", L"real", L"imaginary", L"", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"XOR", L"real", L"imaginary", L"", L"Coeff", L""));
+
+	Tests.push_back(L"Re(z)^2 + Im(z)^2) < n");
+	Tests.push_back(L"||Re(z)| - |Im(z)|| < n");
+	Tests.push_back(L"|Re(z)^2| - |Im(z)^2| < n");
+	Tests.push_back(L"Re(z)^2 * Im(z)^2 < n");
+	Tests.push_back(L"||Re(z)| + |Im(z)|| < n");
+	Tests.push_back(L"sin(Re(z)) + cos(Im(z)) < n");
+	Tests.push_back(L"sin(Re(z)) * cos(Im(z)) < n");
+	Tests.push_back(L"sinh(Re(z)) + cosh(Im(z)) < n");
+	Tests.push_back(L"sinh(Re(z)) * cosh(Im(z)) < n");
 
 	MorphNameA = L"real";
 	MorphNameB = L"imaginary";
@@ -119,7 +129,7 @@ void JuliaCos::Render(int hstart, int hend)
 
 			long double w = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				w = cos(p) * cosh(q) + Var.a;
 				q = -(sin(p) * sinh(q)) + Var.b;
@@ -179,7 +189,7 @@ void JuliaCos::RenderMorph(int hstart, int hend)
 
 			long double w = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				w = cos(p) * cosh(q) + vara;
 				q = -(sin(p) * sinh(q)) + varb;
@@ -212,7 +222,7 @@ void JuliaCos::RenderSS(int hstart, int hend)
 
 				long double w = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					w = cos(p) * cosh(q) + Var.a;
 					q = -(sin(p) * sinh(q)) + Var.b;
@@ -280,7 +290,7 @@ void JuliaCos::RenderSSMorph(int hstart, int hend)
 
 				long double w = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					w = cos(p) * cosh(q) + vara;
 					q = -(sin(p) * sinh(q)) + varb;

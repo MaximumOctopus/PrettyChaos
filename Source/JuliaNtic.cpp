@@ -21,12 +21,12 @@
 JuliaNtic::JuliaNtic() : Fractal()
 {
 	AcceptsMorph = true;
+	HasTests = true;
+	MultiThread = true;
 
 	QPM = QuickParameterMode::kABPlusFine;
 
 	Defaults.Set(1, 1000, 4, 0.89, -0.19, 6, 1000, 0);
-
-	MultiThread = true;
 
 	Name = L"Julia Set (n-tic)";
 
@@ -38,6 +38,16 @@ JuliaNtic::JuliaNtic() : Fractal()
 	Parameters.push_back(RenderModeParameters(L"Four-tone", L"real", L"imaginary", L"n", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"Five-tone", L"real", L"imaginary", L"n", L"", L""));
 	Parameters.push_back(RenderModeParameters(L"XOR", L"real", L"imaginary", L"n", L"Coeff", L""));
+
+	Tests.push_back(L"Re(z)^2 + Im(z)^2) < n");
+	Tests.push_back(L"||Re(z)| - |Im(z)|| < n");
+	Tests.push_back(L"|Re(z)^2| - |Im(z)^2| < n");
+	Tests.push_back(L"Re(z)^2 * Im(z)^2 < n");
+	Tests.push_back(L"||Re(z)| + |Im(z)|| < n");
+	Tests.push_back(L"sin(Re(z)) + cos(Im(z))");
+	Tests.push_back(L"sin(Re(z)) * cos(Im(z))");
+	Tests.push_back(L"sinh(Re(z)) + cosh(Im(z))");
+	Tests.push_back(L"sinh(Re(z)) * cosh(Im(z))");
 
 	MorphNameA = L"real";
 	MorphNameB = L"imaginary";
@@ -123,7 +133,7 @@ void JuliaNtic::RenderSS(int hstart, int hend)
 
 				int it = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					long double atan2pq = Var.c * std::atan2(q, p);
 					long double pown = exp(halfn * log(p * p + q * q));
@@ -192,7 +202,7 @@ void JuliaNtic::RenderSSMorph(int hstart, int hend)
 
 				int it = 0;
 
-				while (p * p + q * q <= bailout_radius && it < max_iterations)
+				while (JuliaTest(p, q) && it < max_iterations)
 				{
 					long double atan2pq = Var.c * std::atan2(q, p);
 					long double pown = exp(halfn * log(p * p + q * q));
@@ -227,7 +237,7 @@ void JuliaNtic::Render(int hstart, int hend)
 
 			int it = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				long double atan2pq = Var.c * std::atan2(q, p);
 				long double pown = exp(halfn * log(p * p + q * q));
@@ -288,7 +298,7 @@ void JuliaNtic::RenderMorph(int hstart, int hend)
 
 			int it = 0;
 
-			while (p * p + q * q <= bailout_radius && it < max_iterations)
+			while (JuliaTest(p, q) && it < max_iterations)
 			{
 				long double atan2pq = Var.c * std::atan2(q, p);
 				long double pown = exp(halfn * log(p * p + q * q));
