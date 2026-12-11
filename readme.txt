@@ -1,5 +1,5 @@
 =================================================================================================
-  PrettyChaos 0.29
+  PrettyChaos 0.30
   (c) Paul Alan Freshney 2023-2026
 
   paul@freshney.org
@@ -7,7 +7,7 @@
   Source code and portable install
     https://github.com/MaximumOctopus/PrettyChaos
 
-  August 23rd 2026
+  December 12th 2026
 =================================================================================================
 
 PrettyChaos is an open source fractal generation tool.
@@ -16,7 +16,7 @@ Currently supports Julia Set, Julia Set (with any polynomial degree), Mandelbrot
 
 =================================================================================================
 
-Written with C++ Builder 12 (Update 1) Community Edition (free).
+Written with C++ Builder 13 Community Edition (free).
    https://www.embarcadero.com/products/cbuilder/starter
 
 =================================================================================================
@@ -33,6 +33,14 @@ All of my software is free and open source; please consider donating to a local 
 =================================================================================================
 
 Release History
+
+0.30 / December 12th 2026
+
+Added some new escape condition options for all Mandelbrot and Julia fractals.
+
+Added examples to show how the escape conditions can alter the final render:
+
+	https://github.com/MaximumOctopus/PrettyChaos/tree/main/Fractals/EscapeCondition
 
 0.29 / August 23rd 2026
 
