@@ -1,5 +1,6 @@
 =================================================================================================
-  PrettyChaos 0.30
+=================================================================================================
+  PrettyChaos 0.31
   (c) Paul Alan Freshney 2023-2026
 
   paul@freshney.org
@@ -7,7 +8,8 @@
   Source code and portable install
     https://github.com/MaximumOctopus/PrettyChaos
 
-  December 12th 2026
+  December 16th 2026
+=================================================================================================  
 =================================================================================================
 
 PrettyChaos is an open source fractal generation tool.
@@ -33,6 +35,10 @@ All of my software is free and open source; please consider donating to a local 
 =================================================================================================
 
 Release History
+
+0.31 / December 16th 2026
+
+Fixed a couple of minor issues with saving/loading project files.
 
 0.30 / December 12th 2026
 
