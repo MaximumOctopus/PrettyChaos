@@ -743,14 +743,13 @@ void TfrmPaletteEditor::BuildGuiForPalette()
 
 void __fastcall TfrmPaletteEditor::bLoadClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetOpenFileName(2, PalettePath);
+	odPalette->DefaultExt = L".palette";
+	odPalette->InitialDir = PalettePath.c_str();
+	odPalette->Filter = L"Palette files (*.palette);*.palette";
 
-	if (!file_name.empty())
+	if (odPalette->Execute())
 	{
-		if (file_name.find(L".palette") == std::wstring::npos)
-		{
-			file_name += L".palette";
-		}
+		std::wstring file_name = odPalette->FileName.c_str();
 
 		ClearPalette(false);
 		ResetUI();
@@ -765,14 +764,13 @@ void __fastcall TfrmPaletteEditor::bLoadClick(TObject *Sender)
 
 void __fastcall TfrmPaletteEditor::bSaveClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetSaveFileName(2, PalettePath);
+	sdPalette->DefaultExt = L".palette";
+	sdPalette->InitialDir = PalettePath.c_str();
+	sdPalette->Filter = L"Palette files (*.palette);*.palette";
 
-	if (!file_name.empty())
+	if (sdPalette->Execute())
 	{
-		if (file_name.find(L".palette") == std::wstring::npos)
-		{
-			file_name += L".palette";
-		}
+		std::wstring file_name = sdPalette->FileName.c_str();
 
 		SavePalette(file_name);
 	}

@@ -282,6 +282,8 @@ void TfrmMain::SetFromProjectFile(PCProject &project, Animation &animation)
 	if (cbBoundaryTest->Visible)
 	{
 		cbBoundaryTest->ItemIndex = project.BoundaryTest;
+
+        cbBoundaryTestChange(cbBoundaryTest);
     }
 
 	GFractalHandler->Fractals[fractal]->max_iterations = project.MaxIterations;
@@ -435,6 +437,8 @@ void TfrmMain::SetFromProjectFile(PCProject &project, Animation &animation)
 
 	// =========================================================================
 
+	UpdateAllParameters();
+
 	UpdateFractalPanel();
 }
 
@@ -474,12 +478,12 @@ PCProject TfrmMain::GetProjectSettings()
 
 		project.MorphA = cbMorphA->Checked;
 		project.MorphB = cbMorphB->Checked;
-
-		project.morph_var_a = GFractalHandler->Fractals[fractal]->Var.morph_a;
-		project.morph_var_b = GFractalHandler->Fractals[fractal]->Var.morph_b;
-
-        project.MorphType = cbMorphType->ItemIndex;
 	}
+
+	project.morph_var_a = GFractalHandler->Fractals[fractal]->Var.morph_a;
+	project.morph_var_b = GFractalHandler->Fractals[fractal]->Var.morph_b;
+
+	project.MorphType = cbMorphType->ItemIndex;
 
 	project.SuperSampling = miSuperSample->Checked;
 	project.SuperSamplingLevel = GFractalHandler->Fractals[fractal]->supersamples;
@@ -818,16 +822,15 @@ void __fastcall TfrmMain::miShowPreviewClick(TObject *Sender)
 
 void __fastcall TfrmMain::bOpenProjectClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetOpenFileName(0, ProjectPath);
+	odMain->DefaultExt = L".prttychs";
+	odMain->InitialDir = ProjectPath.c_str();
+	odMain->Filter = L"PrettyChaos project files (*.prttychs);*.prttychs";
 
-	if (!file_name.empty())
+	if (odMain->Execute())
 	{
-		IsBusy = true;
+		std::wstring file_name = odMain->FileName.c_str();
 
-		if (file_name.find(L".prttychs") == std::wstring::npos)
-		{
-			file_name += L".prttychs";
-		}
+		IsBusy = true;
 
 		PCProject project;
 		Animation animation;
@@ -847,14 +850,13 @@ void __fastcall TfrmMain::bOpenProjectClick(TObject *Sender)
 
 void __fastcall TfrmMain::bSaveProjectClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetSaveFileName(0, ProjectPath);
+	sdMain->DefaultExt = L".prttychs";
+	sdMain->InitialDir = ProjectPath.c_str();
+	sdMain->Filter = L"PrettyChaos project files (*.prttychs);*.prttychs";
 
-	if (!file_name.empty())
+	if (sdMain->Execute())
 	{
-		if (file_name.find(L".prttychs") == std::wstring::npos)
-		{
-			file_name += L".prttychs";
-		}
+		std::wstring file_name = sdMain->FileName.c_str();
 
 		PCProject project = GetProjectSettings();
 
@@ -873,14 +875,13 @@ void __fastcall TfrmMain::bSaveProjectClick(TObject *Sender)
 
 void __fastcall TfrmMain::miSaveFractalParametersClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetSaveFileName(3, ProjectPath);
+	sdMain->DefaultExt = L".txt";
+	sdMain->InitialDir = ProjectPath.c_str();
+	sdMain->Filter = L"Text files (*.txt);*.txt";
 
-	if (!file_name.empty())
+	if (sdMain->Execute())
 	{
-		if (file_name.find(L".txt") == std::wstring::npos)
-		{
-			file_name += L".txt";
-		}
+		std::wstring file_name = sdMain->FileName.c_str();
 
 		SaveFractalParameters(file_name);
 	}
@@ -928,14 +929,13 @@ void TfrmMain::CopyFromBackupToScreen()
 
 void __fastcall TfrmMain::sbSaveImageClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetSaveFileName(1, RenderPath);
+	sdMain->DefaultExt = L".png";
+	sdMain->InitialDir = RenderPath.c_str();
+	sdMain->Filter = L"PNG image files (*.png);*.png";
 
-	if (!file_name.empty())
+	if (sdMain->Execute())
 	{
-		if (file_name.find(L".png") == std::wstring::npos)
-		{
-			file_name += L".png";
-		}
+		std::wstring file_name = sdMain->FileName.c_str();
 
 		SaveFractal(file_name);
 
@@ -1872,37 +1872,37 @@ void __fastcall TfrmMain::lbHistoryDblClick(TObject *Sender)
 
 void __fastcall TfrmMain::sbLoadHistoryClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetOpenFileName(4, ProjectPath);
+	odMain->DefaultExt = L".prttychshf";
+	odMain->InitialDir = ProjectPath.c_str();
+	odMain->Filter = L"PrettyChaos history files (*.prttychshf);*.prttychshf";
 
-	if (!file_name.empty())
+	if (odMain->Execute())
 	{
-		IsBusy = true;
+		std::wstring file_name = odMain->FileName.c_str();
 
-		if (file_name.find(L".prttychshf") == std::wstring::npos)
-		{
-			file_name += L".prttychshf";
-		}
+		IsBusy = true;
 
 		history->Load(file_name);
 
 		for (int t = 0; t < history->Projects.size(); t++)
 		{
-            lbHistory->Items->Add(history->Projects[t].Description.c_str());
+			lbHistory->Items->Add(history->Projects[t].Description.c_str());
 		}
+
+		IsBusy = false;
 	}
 }
 
 
 void __fastcall TfrmMain::sbSaveHistoryClick(TObject *Sender)
 {
-	std::wstring file_name = Utility::GetSaveFileName(4, ProjectPath);
+	sdMain->DefaultExt = L".prttychshf";
+	sdMain->InitialDir = ProjectPath.c_str();
+	sdMain->Filter = L"Palette history files (*.prttychshf);*.prttychshf";
 
-	if (!file_name.empty())
+	if (sdMain->Execute())
 	{
-		if (file_name.find(L".prttychshf") == std::wstring::npos)
-		{
-			file_name += L".prttychshf";
-		}
+		std::wstring file_name = sdMain->FileName.c_str();
 
 		if (!history->Save(file_name))
 		{

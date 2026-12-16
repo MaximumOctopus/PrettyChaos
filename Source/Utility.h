@@ -16,9 +16,6 @@
 
 namespace Utility
 {
-	[[nodiscard]] std::wstring GetOpenFileName(int, std::wstring);
-	[[nodiscard]] std::wstring GetSaveFileName(int, std::wstring);
-
 	[[nodiscard]] int CurrentYear();
 
 	[[nodiscard]] std::wstring GetFileExtension(const std::wstring&);

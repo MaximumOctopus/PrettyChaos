@@ -802,7 +802,7 @@ object frmPaletteEditor: TfrmPaletteEditor
   end
   object iPalette: TImageList
     Left = 492
-    Top = 20
+    Top = 12
     Bitmap = {
       494C01010C001800040010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
@@ -1338,5 +1338,14 @@ object frmPaletteEditor: TfrmPaletteEditor
       C003C00300000000C003C00300000000C003C00300000000C003C00300000000
       C003C00300000000FFFFFFFF0000000000000000000000000000000000000000
       000000000000}
+  end
+  object odPalette: TOpenDialog
+    Options = [ofHideReadOnly, ofFileMustExist, ofEnableSizing]
+    Left = 336
+    Top = 2
+  end
+  object sdPalette: TSaveDialog
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Left = 400
   end
 end

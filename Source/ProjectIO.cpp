@@ -314,6 +314,9 @@ bool ProjectIO::Save(const std::wstring file_name, PCProject &project, Animation
 		else
 		{
 			file << Formatting::to_utf8(L"Morph=0\n");
+
+			file << Formatting::to_utf8(L"var_morph_a=" + Formatting::LDToStr(project.morph_var_a) + L"\n");
+			file << Formatting::to_utf8(L"var_morph_b=" + Formatting::LDToStr(project.morph_var_b) + L"\n");
 		}
 
 		file << Formatting::to_utf8(L"]\n");

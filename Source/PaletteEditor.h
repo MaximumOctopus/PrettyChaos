@@ -116,6 +116,8 @@ __published:	// IDE-managed Components
 	TLabel *Label9;
 	TLabel *Label10;
 	TShape *sInfinity;
+	TOpenDialog *odPalette;
+	TSaveDialog *sdPalette;
 	void __fastcall tbRedChange(TObject *Sender);
 	void __fastcall sbAddNewKeyClick(TObject *Sender);
 	void __fastcall shapeStartColourMouseDown(TObject *Sender, TMouseButton Button,

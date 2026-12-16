@@ -581,7 +581,7 @@ object frmMain: TfrmMain
               Alignment = taRightJustify
               PopupMenu = puExamples
               TabOrder = 0
-              Text = '1'
+              Text = '0.001'
               OnExit = eCoeffNExit
             end
             object eVarBMorph: TEdit
@@ -592,7 +592,7 @@ object frmMain: TfrmMain
               Alignment = taRightJustify
               PopupMenu = puExamples
               TabOrder = 1
-              Text = '1000'
+              Text = '0.001'
               OnExit = eCoeffNExit
             end
             object cbMorphA: TCheckBox
@@ -2762,5 +2762,15 @@ object frmMain: TfrmMain
     object MenuItem2: TMenuItem
       Caption = '-'
     end
+  end
+  object odMain: TOpenDialog
+    Options = [ofHideReadOnly, ofFileMustExist, ofEnableSizing]
+    Left = 216
+    Top = 466
+  end
+  object sdMain: TSaveDialog
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Left = 280
+    Top = 464
   end
 end

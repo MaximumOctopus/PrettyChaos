@@ -341,6 +341,8 @@ __published:	// IDE-managed Components
 	TMenuItem *N5120x14401;
 	TComboBox *cbBoundaryTest;
 	TMenuItem *N0810270151;
+	TOpenDialog *odMain;
+	TSaveDialog *sdMain;
 	void __fastcall sbRenderClick(TObject *Sender);
 	void __fastcall sbSaveImageClick(TObject *Sender);
 	void __fastcall iRenderMouseDown(TObject *Sender, TMouseButton Button, TShiftState Shift,
