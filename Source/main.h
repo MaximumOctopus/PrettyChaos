@@ -458,7 +458,7 @@ private:	// User declarations
 	void ZoomPointClick(double, double);
 	void ZoomOut();
 
-	void SaveFractal(const std::wstring);
+	void SaveFractal(const std::wstring, bool);
 	void SaveFractalParameters(const std::wstring);
 
 	void UpdateDimension(bool);
@@ -491,7 +491,11 @@ private:	// User declarations
 
 	void BuildQuickPaletteMenu();
 
-    void SetChangesPending(bool);
+	void SetChangesPending(bool);
+
+	void AnimationLinear();
+	void AnimationJuliaGrid();
+	void AnimationMandelbrotGrid();
 
 public:		// User declarations
 	__fastcall TfrmMain(TComponent* Owner);

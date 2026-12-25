@@ -66,15 +66,18 @@ class ProjectIO
 		var_a, var_b, var_c, var_d, var_e,
 		Steps,
 		DeltaA, DeltaB, DeltaC, DeltaD, DeltaE,
-		Parameters, Zoom, Prefix,
+		Parameters, Zoom, Prefix, PrefixJGrid, PrefixMGrid,
 		PaletteFileName, BackgroundPaletteFileName, GradientDirection, IsGradient,
 		SuperSampling, SuperSamplingLevel,
 		MorphEnabled, MorphA, MorphB,
 		MorphVarA, MorphVarB, MorphType,
-		DrawMode, GridWidth, GridColour1, GridColour2
+		DrawMode, GridWidth, GridColour1, GridColour2,
+		StepGridJX, StepGridJY, StartJX, EndJX, StartJY, EndJY,
+		StepGridMX, StepGridMY, StartMX, EndMX, StartMY, EndMY,
+		SaveProjectFile
 	};
 
-	static const int kPropertyListCount = 42;
+	static const int kPropertyListCount = 57;
 
 	const std::wstring FilePropertyList[kPropertyListCount] = {
 		L"Name", L"Width", L"Height", L"RenderMode", L"BoundaryTest", L"nCoeff",
@@ -83,12 +86,15 @@ class ProjectIO
 		L"var_a", L"var_b", L"var_c", L"var_d", L"var_e",
 		L"Steps",
 		L"DeltaA", L"DeltaB", L"DeltaC", L"DeltaD", L"DeltaE",
-		L"Parameters", L"Zoom", L"Prefix",
+		L"Parameters", L"Zoom", L"Prefix", L"PrefixJGrid", L"PrefixMGrid",
 		L"Palette", L"Palette2", L"GradientDirection", L"IsGradient",
 		L"SS", L"SSLevel",
 		L"Morph", L"MorphA", L"MorphB",
 		L"var_morph_a", L"var_morph_b", L"MorphType",
-		L"DrawMode", L"GridWidth", L"GridColour1", L"GridColour2"
+		L"DrawMode", L"GridWidth", L"GridColour1", L"GridColour2",
+		L"StepGridJX", L"StepGridJY", L"StartJX", L"EndJX", L"StartJY", L"EndJY"
+		L"StepGridMX", L"StepGridMY", L"StartMX", L"EndMX", L"StartMY", L"EndMY",
+		L"SaveProjectFile"
 	};
 
 	const FileProperty FilePropertyReference[kPropertyListCount] = {
@@ -98,12 +104,17 @@ class ProjectIO
 		FileProperty::var_a, FileProperty::var_b, FileProperty::var_c, FileProperty::var_d, FileProperty::var_e,
 		FileProperty::Steps,
 		FileProperty::DeltaA, FileProperty::DeltaB, FileProperty::DeltaC, FileProperty::DeltaD, FileProperty::DeltaE,
-		FileProperty::Parameters, FileProperty::Zoom, FileProperty::Prefix,
+		FileProperty::Parameters, FileProperty::Zoom, FileProperty::Prefix, FileProperty::PrefixJGrid, FileProperty::PrefixMGrid,
 		FileProperty::PaletteFileName, FileProperty::BackgroundPaletteFileName, FileProperty::GradientDirection, FileProperty::IsGradient,
 		FileProperty::SuperSampling, FileProperty::SuperSamplingLevel,
 		FileProperty::MorphEnabled, FileProperty::MorphA, FileProperty::MorphB,
 		FileProperty::MorphVarA, FileProperty::MorphVarB, FileProperty::MorphType,
-		FileProperty::DrawMode, FileProperty::GridWidth, FileProperty::GridColour1, FileProperty::GridColour2
+		FileProperty::DrawMode, FileProperty::GridWidth, FileProperty::GridColour1, FileProperty::GridColour2,
+		FileProperty::StepGridJX, FileProperty::StepGridJY,
+		FileProperty::StartJX, FileProperty::EndJX, FileProperty::StartJY, FileProperty::EndJY,
+		FileProperty::StepGridMX, FileProperty::StepGridMY,
+		FileProperty::StartMX, FileProperty::EndMX, FileProperty::StartMY, FileProperty::EndMY,
+        FileProperty::SaveProjectFile
 	};
 
 	FileProperty GetInputProperty(const std::wstring);

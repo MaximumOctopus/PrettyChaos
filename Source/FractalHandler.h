@@ -25,6 +25,8 @@ public:
 	std::wstring ProjectFileName = L"";
 	bool ChangesPending = false;
 
+	bool LastRenderSuccessful = false;
+
 	FractalHandler();
     ~FractalHandler();
 };

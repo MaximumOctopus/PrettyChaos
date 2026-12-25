@@ -668,7 +668,7 @@ void __fastcall TfrmMain::sbRenderClick(TObject *Sender)
 		{
 			std::wstring file_name = Utility::ProcessFileName(__AutoSaveTemplate);
 
-			SaveFractal(file_name);
+			SaveFractal(file_name, false);
 		}
 
 		std::wstring c = L"Rendered in " + GFractalHandler->Fractals[fractal]->RenderTime + L" seconds.";
@@ -688,6 +688,8 @@ void __fastcall TfrmMain::sbRenderClick(TObject *Sender)
 	{
 		sbMain->SimpleText = "Invalid real and imaginary points.";
 	}
+
+    GFractalHandler->LastRenderSuccessful = rendered;
 }
 
 
@@ -734,78 +736,18 @@ void TfrmMain::RenderPreview()
 
 void __fastcall TfrmMain::eAnimationClick(TObject *Sender)
 {
-	for (int i = 0; i < AnimationConfiguration.Steps; i++)
+	switch (AnimationConfiguration.Option)
 	{
-		sbRenderClick(nullptr);
-
-		double a = eVarA->Text.ToDouble();
-		double b = eVarB->Text.ToDouble();
-		double c = eVarC->Text.ToDouble();
-		double d = eVarD->Text.ToDouble();
-		double e = eVarE->Text.ToDouble();
-
-		std::wstring path = ExtractFilePath(Application->ExeName).c_str();
-
-		std::wstring file_name = path + L"Animation\\" + AnimationConfiguration.Prefix + std::to_wstring(i + 1) + AnimationConfiguration.ParametersForFile(a, b, c, d, e) + L".png";
-
-		SaveFractal(Utility::ProcessFileName(file_name));
-
-		if (AnimationConfiguration.Parameters)
-		{
-			a += AnimationConfiguration.DeltaA;
-			eVarA->Text = a;
-
-			if (eVarB->Visible)
-			{
-				b += AnimationConfiguration.DeltaB;
-				eVarB->Text = b;
-			}
-
-			if (eVarC->Visible)
-			{
-				c += AnimationConfiguration.DeltaC;
-				eVarC->Text = c;
-			}
-
-			if (eVarD->Visible)
-			{
-				d += AnimationConfiguration.DeltaD;
-				eVarD->Text = d;
-			}
-
-			if (eVarE->Visible)
-			{
-				e += AnimationConfiguration.DeltaE;
-				eVarE->Text = e;
-			}
-		}
-
-		if (AnimationConfiguration.ScrollPalette)
-		{
-			if (AnimationConfiguration.ScrollDirection)
-			{
-				for (int t = 0; t < AnimationConfiguration.ScrollCount; t++)
-				{
-					GPaletteHandler->ShiftPaletteLeft(0);
-				}
-			}
-			else
-			{
-				for (int t = 0; t < AnimationConfiguration.ScrollCount; t++)
-				{
-					GPaletteHandler->ShiftPaletteRight(0);
-				}
-			}
-		}
-
-		if (AnimationConfiguration.Zoom)
-		{
-			if (sbReZoom->Enabled)
-			{
-				sbReZoomClick(nullptr);
-			}
-		}
-	}
+	case AnimationOption::kLinear:
+		AnimationLinear();
+		break;
+	case AnimationOption::kJuliaGrid:
+		AnimationJuliaGrid();
+		break;
+	case AnimationOption::kMandelbrotGrid:
+		AnimationMandelbrotGrid();
+		break;
+    }
 }
 
 
@@ -937,15 +879,17 @@ void __fastcall TfrmMain::sbSaveImageClick(TObject *Sender)
 	{
 		std::wstring file_name = sdMain->FileName.c_str();
 
-		SaveFractal(file_name);
+		SaveFractal(file_name, false);
 
 		RenderPath = ExtractFilePath(file_name.c_str());
 	}
 }
 
 
-void TfrmMain::SaveFractal(const std::wstring file_name)
+void TfrmMain::SaveFractal(const std::wstring file_name, bool auto_mode)
 {
+    if (auto_mode && !GFractalHandler->LastRenderSuccessful) return;
+
 	TPngImage* png  = new TPngImage();
 	png->Assign(iRender->Picture->Bitmap);
 
@@ -2072,4 +2016,192 @@ void TfrmMain::SetChangesPending(bool status)
 }
 
 
+void TfrmMain::AnimationLinear()
+{
+	for (int i = 0; i < AnimationConfiguration.Steps; i++)
+	{
+		sbRenderClick(nullptr);
 
+		double a = eVarA->Text.ToDouble();
+		double b = eVarB->Text.ToDouble();
+		double c = eVarC->Text.ToDouble();
+		double d = eVarD->Text.ToDouble();
+		double e = eVarE->Text.ToDouble();
+
+		std::wstring path = ExtractFilePath(Application->ExeName).c_str();
+
+		std::wstring file_name = path + L"Animation\\" + AnimationConfiguration.Prefix + std::to_wstring(i + 1) + AnimationConfiguration.ParametersForFile(a, b, c, d, e) + L".png";
+
+		SaveFractal(Utility::ProcessFileName(file_name), true);
+
+		if (AnimationConfiguration.Parameters)
+		{
+			a += AnimationConfiguration.DeltaA;
+			eVarA->Text = a;
+
+			if (eVarB->Visible)
+			{
+				b += AnimationConfiguration.DeltaB;
+				eVarB->Text = b;
+			}
+
+			if (eVarC->Visible)
+			{
+				c += AnimationConfiguration.DeltaC;
+				eVarC->Text = c;
+			}
+
+			if (eVarD->Visible)
+			{
+				d += AnimationConfiguration.DeltaD;
+				eVarD->Text = d;
+			}
+
+			if (eVarE->Visible)
+			{
+				e += AnimationConfiguration.DeltaE;
+				eVarE->Text = e;
+			}
+		}
+
+		if (AnimationConfiguration.ScrollPalette)
+		{
+			if (AnimationConfiguration.ScrollDirection)
+			{
+				for (int t = 0; t < AnimationConfiguration.ScrollCount; t++)
+				{
+					GPaletteHandler->ShiftPaletteLeft(0);
+				}
+			}
+			else
+			{
+				for (int t = 0; t < AnimationConfiguration.ScrollCount; t++)
+				{
+					GPaletteHandler->ShiftPaletteRight(0);
+				}
+			}
+		}
+
+		if (AnimationConfiguration.Zoom)
+		{
+			if (sbReZoom->Enabled)
+			{
+				sbReZoomClick(nullptr);
+			}
+		}
+	}
+}
+
+
+void TfrmMain::AnimationJuliaGrid()
+{
+	int i = 0;
+
+	std::wstring path = ExtractFilePath(Application->ExeName).c_str();
+
+	eVarA->Text = FloatToStr(AnimationConfiguration.StartJX);
+	eVarB->Text = FloatToStr(AnimationConfiguration.StartJY);
+
+	long double j_x = AnimationConfiguration.StartJX;
+	long double j_y = AnimationConfiguration.StartJY;
+
+	while (j_y < AnimationConfiguration.EndJY)
+	{
+		while (j_x < AnimationConfiguration.EndJX)
+		{
+			sbRenderClick(nullptr);
+
+			std::wstring file_name = path + L"Animation\\" + AnimationConfiguration.Prefix + std::to_wstring(i + 1);
+
+			if (AnimationConfiguration.JuliaGridAddXY)
+			{
+                file_name += L"_" + std::to_wstring(j_x) + L"_" + std::to_wstring(j_y);
+			}
+
+			SaveFractal(Utility::ProcessFileName(file_name + L".png"), true);
+
+			if (AnimationConfiguration.SaveProjectFile)
+			{
+				PCProject project = GetProjectSettings();
+
+				projectio->Save(file_name + L".prttychs", project, AnimationConfiguration);
+			}
+
+			j_x += AnimationConfiguration.StepJX;
+
+			eVarA->Text = FloatToStr(j_x);
+
+			i++;
+		}
+
+		j_x = AnimationConfiguration.StartJX;
+
+		j_y += AnimationConfiguration.StepJY;
+
+		eVarA->Text = FloatToStr(j_x);
+		eVarB->Text = FloatToStr(j_y);
+	}
+}
+
+
+void TfrmMain::AnimationMandelbrotGrid()
+{
+	int i = 0;
+
+	std::wstring path = ExtractFilePath(Application->ExeName).c_str();
+
+	Fractal* &fractal = GFractalHandler->Fractals[cbFractalSelector->ItemIndex];
+
+	eVarA->Text = FloatToStr(AnimationConfiguration.StartMX);
+	eVarB->Text = FloatToStr(AnimationConfiguration.StartMY);
+
+	long double j_x = AnimationConfiguration.StartMX;
+	long double j_y = AnimationConfiguration.StartMY;
+
+	while (j_y < AnimationConfiguration.EndMY)
+	{
+		while (j_x < AnimationConfiguration.EndMX)
+		{
+			sbRenderClick(nullptr);
+
+			std::wstring file_name = path + L"Animation\\" + AnimationConfiguration.Prefix + std::to_wstring(i + 1);
+
+			if (AnimationConfiguration.MandelbrotGridAddXY)
+			{
+				file_name += L"_" + std::to_wstring(j_x) + L"_" + std::to_wstring(j_y);
+			}
+
+			SaveFractal(Utility::ProcessFileName(file_name + L".png"), true);
+
+			if (AnimationConfiguration.SaveProjectFile)
+			{
+				PCProject project = GetProjectSettings();
+
+				projectio->Save(file_name + L".prttychs", project, AnimationConfiguration);
+			}
+
+			j_x += AnimationConfiguration.StepMX;
+
+			double xmin = j_x - AnimationConfiguration.StepMX;
+			double xmax = j_x + AnimationConfiguration.StepMX;
+
+			double ymin = j_y - AnimationConfiguration.StepMY;
+			double ymax = j_y + AnimationConfiguration.StepMY;
+
+			fractal->FitToView(xmin, xmax, ymin, ymax);
+
+			i++;
+		}
+
+		j_x = AnimationConfiguration.StartMX;
+
+		j_y += AnimationConfiguration.StepMY;
+
+		double xmin = j_x - AnimationConfiguration.StepMX;
+		double xmax = j_x + AnimationConfiguration.StepMX;
+		double ymin = j_y - AnimationConfiguration.StepMY;
+		double ymax = j_y + AnimationConfiguration.StepMY;
+
+		fractal->FitToView(xmin, xmax, ymin, ymax);
+	}
+}

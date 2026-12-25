@@ -145,6 +145,12 @@ bool ProjectIO::Load(const std::wstring file_name, PCProject &project, Animation
 					case FileProperty::Prefix:
 						animation.Prefix = value;
 						break;
+					case FileProperty::PrefixJGrid:
+						animation.PrefixJGrid = value;
+						break;
+					case FileProperty::PrefixMGrid:
+						animation.PrefixMGrid = value;
+						break;
 
 					case FileProperty::PaletteFileName:
 						project.PaletteFileName = value;
@@ -207,7 +213,49 @@ bool ProjectIO::Load(const std::wstring file_name, PCProject &project, Animation
 					case FileProperty::GridColour2:
 						GPaletteHandler->Palettes[1]->PatternLive.GridColourOn = stoi(value);
 						break;
-                    }
+
+					case FileProperty::StepGridJX:
+						animation.StepJX = stod(value);
+						break;
+					case FileProperty::StepGridJY:
+						animation.StepJY = stod(value);
+						break;
+					case FileProperty::StartJX:
+						animation.StartJX = stod(value);
+						break;
+					case FileProperty::EndJX:
+						animation.EndJX = stod(value);
+						break;
+					case FileProperty::StartJY:
+						animation.StartJY = stod(value);
+						break;
+					case FileProperty::EndJY:
+						animation.EndJY = stod(value);
+						break;
+
+					case FileProperty::StepGridMX:
+						animation.StepMX = stod(value);
+						break;
+					case FileProperty::StepGridMY:
+						animation.StepMY = stod(value);
+						break;
+					case FileProperty::StartMX:
+						animation.StartMX = stod(value);
+						break;
+					case FileProperty::EndMX:
+						animation.EndMX = stod(value);
+						break;
+					case FileProperty::StartMY:
+						animation.StartMY = stod(value);
+						break;
+					case FileProperty::EndMY:
+						animation.EndMY = stod(value);
+						break;
+
+					case FileProperty::SaveProjectFile:
+						animation.SaveProjectFile = stoi(value);
+						break;
+					}
 				}
 			}
 		}
@@ -215,9 +263,9 @@ bool ProjectIO::Load(const std::wstring file_name, PCProject &project, Animation
 		file.close();
 
 		return true;
-    }
+	}
 
-    return false;
+	return false;
 }
 
 
@@ -325,6 +373,9 @@ bool ProjectIO::Save(const std::wstring file_name, PCProject &project, Animation
 		{
 			file << Formatting::to_utf8(L"{\n");
 
+			file << Formatting::to_utf8(L"Option=" + animation.OptionAsString() + L"\n");
+			file << Formatting::to_utf8(L"SaveProjectFile=" + std::to_wstring(animation.SaveProjectFile) + L"\n");
+
 			file << Formatting::to_utf8(L"Steps=" + std::to_wstring(animation.Steps) + L"\n");
 
 			file << Formatting::to_utf8(L"DeltaA=" + std::to_wstring(animation.DeltaA) + L"\n");
@@ -337,6 +388,28 @@ bool ProjectIO::Save(const std::wstring file_name, PCProject &project, Animation
 			file << Formatting::to_utf8(L"Zoom=" + std::to_wstring(animation.Zoom) + L"\n");
 
 			file << Formatting::to_utf8(L"Prefix=" + animation.Prefix + L"\n");
+
+			// j grid
+			file << Formatting::to_utf8(L"StartJX=" + std::to_wstring(animation.StartJX) + L"\n");
+			file << Formatting::to_utf8(L"EndJX=" + std::to_wstring(animation.EndJX) + L"\n");
+			file << Formatting::to_utf8(L"StartJY=" + std::to_wstring(animation.StartJY) + L"\n");
+			file << Formatting::to_utf8(L"EndJY=" + std::to_wstring(animation.EndJY) + L"\n");
+
+			file << Formatting::to_utf8(L"StepJX=" + std::to_wstring(animation.StepJX) + L"\n");
+			file << Formatting::to_utf8(L"StepJY=" + std::to_wstring(animation.StepJY) + L"\n");
+
+			file << Formatting::to_utf8(L"PrefixJGrid=" + animation.PrefixJGrid + L"\n");
+
+			// m grid
+			file << Formatting::to_utf8(L"StartMX=" + std::to_wstring(animation.StartMX) + L"\n");
+			file << Formatting::to_utf8(L"EndMX=" + std::to_wstring(animation.EndMX) + L"\n");
+			file << Formatting::to_utf8(L"StartMY=" + std::to_wstring(animation.StartMY) + L"\n");
+			file << Formatting::to_utf8(L"EndMY=" + std::to_wstring(animation.EndMY) + L"\n");
+
+			file << Formatting::to_utf8(L"StepMX=" + std::to_wstring(animation.StepMX) + L"\n");
+			file << Formatting::to_utf8(L"StepMY=" + std::to_wstring(animation.StepMY) + L"\n");
+
+			file << Formatting::to_utf8(L"PrefixMGrid=" + animation.PrefixMGrid + L"\n");
 
 			file << Formatting::to_utf8(L"}\n");
 		}

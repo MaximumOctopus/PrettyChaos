@@ -1,0 +1,8 @@
+{
+active=0
+font=Courier New
+size=12
+positionx=10
+positiony=10
+location=0
+}

@@ -13,9 +13,9 @@
 #include <string>
 
 #ifdef _DEBUG
-static const std::wstring __PrettyChaosVersion = L"0.31 (debug) :: December 16th 2026";
+static const std::wstring __PrettyChaosVersion = L"0.32 (debug) :: December 25th 2026";
 #else
-static const std::wstring __PrettyChaosVersion = L"0.31 :: December 16th 2026";
+static const std::wstring __PrettyChaosVersion = L"0.32 :: December 25th 2026";
 #endif
 
 static const std::wstring __AutoSaveTemplate = L"Images\\$yyyy$mm$dd_$Th$Tm$Ts.png";

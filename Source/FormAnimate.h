@@ -19,42 +19,88 @@
 #include <Vcl.ExtCtrls.hpp>
 
 #include "Animation.h"
+#include <Vcl.ComCtrls.hpp>
 //---------------------------------------------------------------------------
 class TfrmAnimate : public TForm
 {
 __published:	// IDE-managed Components
-	TEdit *eDeltaA;
-	TLabel *lVariableA;
-	TEdit *eDeltaB;
-	TLabel *lVariableB;
-	TEdit *eDeltaC;
-	TLabel *lVariableC;
-	TLabel *Label1;
-	TEdit *eSteps;
 	TBitBtn *bOK;
 	TBitBtn *bCancel;
-	TBevel *Bevel1;
+	TLabel *lWarning;
+	TPageControl *pcAnimation;
+	TTabSheet *TabSheet1;
+	TTabSheet *TabSheet2;
+	TLabel *lVariableA;
+	TLabel *lVariableB;
+	TLabel *lVariableC;
+	TLabel *Label1;
 	TLabel *Label2;
-	TEdit *ePrefix;
 	TLabel *Label3;
+	TLabel *Label4;
+	TLabel *Label5;
+	TEdit *eDeltaA;
+	TEdit *eDeltaB;
+	TEdit *eDeltaC;
+	TEdit *eSteps;
+	TEdit *ePrefix;
 	TCheckBox *cbAnimateParameters;
 	TCheckBox *cbAnimateZoom;
-	TLabel *Label4;
 	TEdit *eDeltaD;
-	TLabel *lWarning;
 	TCheckBox *cbIncludeA;
 	TCheckBox *cbIncludeB;
 	TCheckBox *cbIncludeC;
 	TCheckBox *cbIncludeD;
 	TCheckBox *cbIncludeE;
 	TEdit *eDeltaE;
-	TLabel *Label5;
+	TCheckBox *cbScrollPalette;
+	TRadioButton *rbScrollPaletteLeft;
+	TRadioButton *rbScrollPaletteRight;
+	TEdit *eScrollPaletteAmount;
+	TLabel *Label6;
+	TEdit *eGridStepX;
+	TLabel *Label7;
+	TEdit *eStartX;
+	TLabel *Label8;
+	TEdit *eEndX;
+	TLabel *Label9;
+	TEdit *eStartY;
+	TLabel *Label10;
+	TEdit *eEndY;
+	TLabel *Label11;
+	TEdit *eGridStepY;
+	TLabel *Label12;
+	TEdit *ePrefixGrid;
+	TLabel *lJuliaGridImageCount;
+	TCheckBox *cbJuliaGridAddXY;
+	TTabSheet *TabSheet3;
+	TLabel *Label13;
+	TEdit *eGridMStepX;
+	TEdit *eGridMStepY;
+	TLabel *Label14;
+	TLabel *Label15;
+	TEdit *eStartMX;
+	TEdit *eEndMX;
+	TLabel *Label16;
+	TLabel *Label17;
+	TLabel *Label18;
+	TEdit *eEndMY;
+	TEdit *eStartMY;
+	TCheckBox *cbMandelbrotGridAddXY;
+	TLabel *lMandelbrotGridImageCount;
+	TEdit *ePrefixMGrid;
+	TLabel *Label20;
+	TCheckBox *cbSaveProjectFile;
 	void __fastcall bOKClick(TObject *Sender);
 	void __fastcall FormShow(TObject *Sender);
 	void __fastcall eDeltaAChange(TObject *Sender);
+	void __fastcall eGridStepXExit(TObject *Sender);
+	void __fastcall eGridMStepXExit(TObject *Sender);
 private:
 
-	double ToDouble(const std::wstring, double);
+	long double ToDouble(const std::wstring, long double);
+
+	int CountImagesJulia();
+	int CountImagesMandelbrot();
 
 public:
 
