@@ -1,6 +1,6 @@
 =================================================================================================
 =================================================================================================
-  PrettyChaos 0.31
+  PrettyChaos 0.32
   (c) Paul Alan Freshney 2023-2026
 
   paul@freshney.org
@@ -8,7 +8,7 @@
   Source code and portable install
     https://github.com/MaximumOctopus/PrettyChaos
 
-  December 16th 2026
+  December 25th 2026
 =================================================================================================  
 =================================================================================================
 
@@ -35,6 +35,14 @@ All of my software is free and open source; please consider donating to a local 
 =================================================================================================
 
 Release History
+
+0.32 / December 25th 2026
+
+Added two new animation options: Julia Grid and Mandelbrot Grid.
+    Generate any number of fractals in a grid using starting positions and stepping values.
+	Choose the start and end real and imaginary values, then choose a step for each.
+	A fractal will be generated for each selected position in turn from top left to bottom right.
+	This can create a LOT of images, so be careful!
 
 0.31 / December 16th 2026
 
