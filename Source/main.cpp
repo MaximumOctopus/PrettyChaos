@@ -250,6 +250,8 @@ void TfrmMain::UpdateFromFractalChange()
 	cbRenderMode->ItemIndex = 0;
 
 	cbRenderModeChange(nullptr);
+
+	sbAnimation->Enabled = CanEnableAnimation();
 }
 
 
@@ -734,7 +736,7 @@ void TfrmMain::RenderPreview()
 }
 
 
-void __fastcall TfrmMain::eAnimationClick(TObject *Sender)
+void __fastcall TfrmMain::sbAnimationClick(TObject *Sender)
 {
 	switch (AnimationConfiguration.Option)
 	{
@@ -1061,7 +1063,7 @@ void __fastcall TfrmMain::miConfigAnimationClick(TObject *Sender)
 	{
 		AnimationConfiguration = frmAnimate->AnimationConfiguration;
 
-        eAnimation->Enabled = true;
+		sbAnimation->Enabled = CanEnableAnimation();
     }
 }
 
@@ -2090,6 +2092,25 @@ void TfrmMain::AnimationLinear()
 			}
 		}
 	}
+}
+
+
+bool TfrmMain::CanEnableAnimation()
+{
+	if (AnimationConfiguration.Configured)
+	{
+		switch (AnimationConfiguration.Option)
+		{
+		case AnimationOption::kLinear:
+			return true;
+		case AnimationOption::kJuliaGrid:
+			return cbFractalSelector->Text.StartsWith(L"Julia");
+		case AnimationOption::kMandelbrotGrid:
+			return cbFractalSelector->Text.StartsWith(L"Mandelbrot");
+		}
+    }
+
+	return false;
 }
 
 

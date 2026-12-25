@@ -153,14 +153,14 @@ object frmMain: TfrmMain
       Images = ImageList1
       OnClick = sbAboutClick
     end
-    object eAnimation: TSpeedButton
+    object sbAnimation: TSpeedButton
       Left = 406
       Top = 2
       Width = 89
       Height = 27
       Caption = 'Animation'
       Enabled = False
-      OnClick = eAnimationClick
+      OnClick = sbAnimationClick
     end
     object sbReZoom: TSpeedButton
       Left = 653
@@ -2468,7 +2468,7 @@ object frmMain: TfrmMain
       end
       object miRenderAnimation: TMenuItem
         Caption = 'Animation'
-        OnClick = eAnimationClick
+        OnClick = sbAnimationClick
       end
       object N15: TMenuItem
         Caption = '-'

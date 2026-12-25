@@ -156,7 +156,7 @@ __published:	// IDE-managed Components
 	TMenuItem *N10;
 	TMenuItem *N11;
 	TMenuItem *miConfigAnimation;
-	TSpeedButton *eAnimation;
+	TSpeedButton *sbAnimation;
 	TSpeedButton *sbReZoom;
 	TMenuItem *N12;
 	TMenuItem *N0801562;
@@ -373,7 +373,7 @@ __published:	// IDE-managed Components
           int X, int Y);
 	void __fastcall miSaveFractalParametersClick(TObject *Sender);
 	void __fastcall miConfigAnimationClick(TObject *Sender);
-	void __fastcall eAnimationClick(TObject *Sender);
+	void __fastcall sbAnimationClick(TObject *Sender);
 	void __fastcall sbReZoomClick(TObject *Sender);
 	void __fastcall miTextureDimensionsClick(TObject *Sender);
 	void __fastcall sbLoadPaletteClick(TObject *Sender);
@@ -493,6 +493,7 @@ private:	// User declarations
 
 	void SetChangesPending(bool);
 
+	bool CanEnableAnimation();
 	void AnimationLinear();
 	void AnimationJuliaGrid();
 	void AnimationMandelbrotGrid();
